@@ -1,0 +1,5 @@
+---
+apiVersuion: V1
+kind: Namespace
+metadata:
+  name: devops-app

@@ -1,0 +1,47 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name : task-api
+  namespace: devops-app
+
+spec:
+  replicas: 2
+  selector:
+    matchLabels :
+       app: task-1
+
+  template:
+    metadata:
+      labels: task-1
+
+    spec: 
+      containers:
+         - name: cont-1
+           image: devops-automation-platform:v1
+           ports:
+            - containerPort: 5001
+
+           envFrom:
+             - configMapRef:
+                 name: task-api-config 
+
+           resources:
+            limits:
+              cpu : 500m
+              memory: 256Mi
+            requests:
+              cpu: 100m
+              memory: 128Mi
+           readinessProbe:
+               httpGet:
+                 path: /health
+                 port: 5001
+               initialDelaySeconds: 5
+               periodSeconds: 10
+           livenessProbe:
+              httpGet:
+                path: /health
+                port: 5001
+              initialDelaySeconds: 15
+              periodSeconds: 20     
